@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games Portal</title>
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:white}
+header{padding:15px;background:#111827;display:flex;justify-content:space-between;align-items:center}
+button{padding:10px 14px;border:none;border-radius:8px;margin:4px;cursor:pointer}
+.container{padding:20px}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.game{background:#1f2937;padding:15px;border-radius:12px;text-align:center}
+iframe{width:100%;height:70vh;border:none;border-radius:10px;background:white}
+</style>
+</head>
+<body>
+<header>
+<h2>Games Hub</h2>
+<div>
+<button onclick="openDuck()">Open DuckDuckGo</button>
+<button onclick="closeFrame()">Back to Games</button>
+</div>
+</header>
+
+<div class="container" id="gamesPage">
+<h3>Mini Games</h3>
+<div class="games">
+<div class="game"><button onclick="loadGame('https://chromedino.com')">Dino Game</button></div>
+<div class="game"><button onclick="loadGame('https://2048game.com')">2048</button></div>
+<div class="game"><button onclick="loadGame('https://tetris.com/play-tetris')">Tetris</button></div>
+</div>
+</div>
+
+<div class="container" id="framePage" style="display:none">
+<iframe id="frame"></iframe>
+</div>
+
+<script>
+const frame=document.getElementById('frame')
+const gamesPage=document.getElementById('gamesPage')
+const framePage=document.getElementById('framePage')
+
+function loadGame(url){
+frame.src=url
+framePage.style.display='block'
+gamesPage.style.display='none'
+}
+
+function openDuck(){
+frame.src='https://duckduckgo.com'
+framePage.style.display='block'
+gamesPage.style.display='none'
+}
+
+function closeFrame(){
+frame.src=''
+framePage.style.display='none'
+gamesPage.style.display='block'
+}
+</script>
+</body>
+</html>
